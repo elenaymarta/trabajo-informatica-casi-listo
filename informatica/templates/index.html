@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="imagen">
+    <div class="centrar">
+     <h1>Clases Virtuales</h1>
+     </div>
+
+        <div class="centrar">
+             {% for row in rows %}
+            <h2>Id: {{ row.id }}</h2>
+            <h3>Nombre: {{ row.nombre }}</h3>
+            <h3>Apellido: {{ row.apellido }} </h3>
+            <h3>Curso: {{ row.curso_id }}</h3>
+            <p>{{ row.nombre_curso }}</p>
+            <img src="{{ url_for('static', filename='imagenes/' + row.imagenes) }}" alt="foto">
+       
+
+            {% endfor %}
+        </div>
+</div>
+</body>
+</html>
